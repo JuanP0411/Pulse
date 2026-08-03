@@ -1,0 +1,45 @@
+:root {
+  --ink: #0c1f1a;
+  --ink-soft: #3d5a50;
+  --paper: #f3f7f4;
+  --mint: #1faa7a;
+  --mint-deep: #0d7a56;
+  --coral: #d94f3d;
+  --amber: #c48a1a;
+  --line: rgba(12, 31, 26, 0.12);
+  --glow: rgba(31, 170, 122, 0.35);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(31, 170, 122, 0.22), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(196, 138, 26, 0.14), transparent 50%),
+    linear-gradient(165deg, #e8f2ec 0%, var(--paper) 45%, #dff0e8 100%);
+  background-attachment: fixed;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}

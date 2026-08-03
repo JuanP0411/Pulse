@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pulse-config
+  namespace: pulse
+data:
+  CHECK_QUEUE_KEY: pulse:checks
+  CHECK_TIMEOUT_SECONDS: "10"
+  WORKER_CONCURRENCY: "4"
+  WORKER_POLL_INTERVAL: "1"
+  SUGGEST_RATE_LIMIT_PER_HOUR: "10"
+  CORS_ORIGINS: "*"
+  PRUNE_DAYS: "14"

@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: enqueue-checks
+  namespace: pulse
+  labels:
+    app: enqueue-checks
+spec:
+  schedule: "*/2 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: enqueue-checks
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: enqueue
+              image: curlimages/curl:8.11.1
+              env:
+                - name: API_URL
+                  value: http://api:8000
+              args:
+                - -sf
+                - -X
+                - POST
+                - $(API_URL)/api/admin/enqueue
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: prune-checks
+  namespace: pulse
+  labels:
+    app: prune-checks
+spec:
+  schedule: "15 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: prune-checks
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: prune
+              image: curlimages/curl:8.11.1
+              env:
+                - name: API_URL
+                  value: http://api:8000
+              args:
+                - -sf
+                - -X
+                - POST
+                - $(API_URL)/api/admin/prune

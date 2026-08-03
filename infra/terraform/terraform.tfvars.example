@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and set a globally unique ACR name.
+prefix              = "pulse"
+resource_group_name = "pulse-rg"
+location            = "eastus"
+acr_name            = "pulseacrCHANGEME"
+node_count          = 2
+node_vm_size        = "Standard_D2s_v7"
